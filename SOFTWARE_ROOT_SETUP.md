@@ -82,6 +82,12 @@ export PATH="$ANTSPATH:$PATH"
 export PATH="$SOFTWARE_ROOT/src/mrtrix3/bin:$PATH"
 export PYTHONPATH="$SOFTWARE_ROOT/src/mrtrix3/lib:$PYTHONPATH"
 
+# --- Python for the KUL scripts' helpers ---
+# The python3 on PATH is whichever conda env is active and may lack nibabel/scipy;
+# the KUL scripts (free-water DTI, seam check, multiparc remap, FWT helpers, FBA QC)
+# use $KUL_PYTHON first. Set only when the scilpy env exists.
+export KUL_PYTHON="$SOFTWARE_ROOT/miniforge3/envs/scilpy/bin/python"
+
 # --- MATLAB toolboxes (SPM12 now, conn etc. later) ---
 # Deliberately NOT on PATH: these are MATLAB sources, not executables. The .m
 # templates in KUL_NIS/share/spm12/ resolve this with getenv() and addpath() it

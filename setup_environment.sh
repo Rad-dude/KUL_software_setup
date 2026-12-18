@@ -3141,7 +3141,7 @@ section_bashrc() {
 _KUL_SNAPSHOT_VARS="PATH LD_LIBRARY_PATH PYTHONPATH CONDA_EXE CONDA_ENVS_DIRS CONDA_PKGS_DIRS \
 SOFTWARE_ROOT CACHE_ROOT XDG_CACHE_HOME PIP_CACHE_DIR TMPDIR APPTAINER_TMPDIR FSLDIR \
 FREESURFER_HOME SUBJECTS_DIR FS_LICENSE FASTSURFER_HOME ANTSPATH KUL_MATLAB_APPS KUL_apps_DIR \
-CUDA_HOME KUL_FSL_SOURCED KUL_FS_SOURCED MAMBA_ROOT_PREFIX"
+KUL_PYTHON CUDA_HOME KUL_FSL_SOURCED KUL_FS_SOURCED MAMBA_ROOT_PREFIX"
 
 # Exported, so a nested shell keeps the snapshot of the login environment
 # rather than taking a new one of the already-switched environment.
@@ -3343,6 +3343,15 @@ case ":\${PYTHONPATH:-}:" in
     *":\$SOFTWARE_ROOT/src/mrtrix3/lib:"*) ;;
     *) export PYTHONPATH="\$SOFTWARE_ROOT/src/mrtrix3/lib\${PYTHONPATH:+:\$PYTHONPATH}" ;;
 esac
+
+# --- Python for the KUL scripts' helpers ---
+# The python3 first on PATH is whichever conda env is active (KUL_dicom has no
+# nibabel or scipy), so KUL_NIS/KUL_VBG/KUL_FWT take \$KUL_PYTHON first for their
+# numpy/scipy/nibabel helpers (dwiprep free-water DTI and seam check, multiparc
+# label remapping, the FWT helpers, the FBA template QC). The scilpy env has them.
+if [ -x "\$SOFTWARE_ROOT/miniforge3/envs/scilpy/bin/python" ]; then
+    export KUL_PYTHON="\$SOFTWARE_ROOT/miniforge3/envs/scilpy/bin/python"
+fi
 
 # --- shard-recon (external mrtrix3 module, dwimotioncorrect/mssh2amp) ---
 kul_path_prepend "\$SOFTWARE_ROOT/src/shard-recon/bin"
@@ -3701,6 +3710,15 @@ run 'sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restar
         }
 
         _verify_env_bin scilpy "scil_tractogram_filter_by_roi resolves" scil_tractogram_filter_by_roi --help
+        # KUL_PYTHON (managed block): the interpreter the KUL scripts use for their
+        # numpy/scipy/nibabel helpers; without it they search python3, the scilpy env, fspython
+        if [ -z "${KUL_PYTHON:-}" ]; then
+            vwarn "KUL_PYTHON" "not set (no scilpy env): the KUL scripts search python3 on PATH, the scilpy env and fspython instead"
+        elif "$KUL_PYTHON" -c "import numpy, scipy, nibabel" >/dev/null 2>&1; then
+            vok "KUL_PYTHON" "$KUL_PYTHON (numpy, scipy, nibabel import)"
+        else
+            vfail "KUL_PYTHON" "$KUL_PYTHON cannot import numpy, scipy and nibabel (free-water DTI, seam check, multiparc remap need them)"
+        fi
         _verify_env_bin hd-bet-env "hd-bet resolves" hd-bet --help
         # Instantiating the pretrained model, not just importing: 'import
         # resseg, ants' succeeds on an install whose checkpoint is missing or
