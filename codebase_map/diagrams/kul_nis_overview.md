@@ -47,10 +47,6 @@ flowchart TB
         KARAPREP["KUL_karawun_prepare.sh"]
         TRACTSOCD["KUL_tracts_ocd.sh"]
     end
-    subgraph DOCKER["Docker-based pipelines"]
-        QSIPREP["KUL_qsiprep.sh"]
-        MRCONN["KUL_MRtrix3_connectome.sh"]
-    end
 
     MAIN --> DCM2
     MAIN --> DWIPREP
@@ -92,20 +88,18 @@ flowchart TB
 Per the inventory pass — kept as graph nodes in `data/graph.json`, excluded
 from the diagram to keep it legible:
 
-- **Superseded**: `KUL_dwiprep_group_fba_bkup.sh` (by `KUL_dwiprep_group_fba.sh`),
-  `KUL_karawun2brainlab.sh` (by `KUL_karawun_prepare.sh`), the stale
-  `share/nilearn/KUL_fmriproc_nilearn_new.sh` copy (by the top-level one),
-  `tools/KUL_DSC_analysis/{DSC_proc_script_WIP3.sh,Good_DSCLC_fit5.py}` (by
-  `KUL_dsc_perfusion.sh` + `share/dsc/KUL_dsc_fit.py`).
-- **WIP/broken**: `KUL_lesion_fs_recall.sh` ("dev Alpha", superseded by
-  KUL_VBG), `KUL_radsyndisco.sh` (TODO-laden, undefined `$sbzd_p2` path),
-  `KUL_VSC_prepare_dwiprep.sh` (malformed shebang, undefined vars, missing
-  template file).
-- **Hardcoded one-offs**: `KUL_conn_make_nets.sh`, `KUL_reg_pwi_2_T1.sh`
-  (personal path baked in), `KUL_dwiprep_fibertract.sh`, `KUL_dwiprep_FT.sh`
+- **Legacy** (`legacy/`, not maintained, see its README): `KUL_dcm2bids.py`,
+  `KUL_karawun2brainlab.sh` (superseded by `KUL_karawun_prepare.sh`),
+  `KUL_maskconnectivity`, `KUL_MRtrix3_connectome.sh`,
+  `KUL_multisubjects_dcm2bids.sh`, `KUL_qsiprep.sh`,
+  `KUL_VSC_prepare_dwiprep.sh`.
+- **Superseded**: `tools/KUL_DSC_analysis/{DSC_proc_script_WIP3.sh,Good_DSCLC_fit5.py}`
+  (by `KUL_dsc_perfusion.sh` + `share/dsc/KUL_dsc_fit.py`).
+- **WIP/broken**: `KUL_radsyndisco.sh` (TODO-laden, undefined `$sbzd_p2` path).
+- **Hardcoded one-offs**: `KUL_conn_make_nets.sh`, `KUL_dwiprep_fibertract.sh`
   (named-project scripts).
-- **Orphans** (no caller found anywhere in this scan): `KUL_dcm2bids.py`,
-  `KUL_BIDS_clean.py`, `KUL_eddy_squad.py` — manual/QC tools, run by hand.
+- **Orphans** (no caller found anywhere in this scan): `KUL_BIDS_clean.py`,
+  `KUL_eddy_squad.py` — manual/QC tools, run by hand.
 - **Doc/code mismatch worth knowing about**: `KUL_FS_multiparc.sh`'s header
   comment claims its atlases "live in sibling KUL_VBG_latest repo" — the
   code actually reads its own local `KUL_NIS/atlases/`. No real KUL_VBG

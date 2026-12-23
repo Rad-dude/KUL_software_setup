@@ -73,7 +73,7 @@ runtime by whatever's first on `PATH`. See `codebase_map/PLAN.md` §3 and
 
 | | heaviest external dependencies |
 |---|---|
-| KUL_NIS | fmriprep, FreeSurfer/FastSurfer, ANTs, mrtrix3(dwiprep family), docker pipelines (qsiprep/mrtrix_connectome/synb0/hd-glio-auto), SPM12/nilearn (fMRI GLM), dcm2niix/dcm2bids |
+| KUL_NIS | fmriprep, FreeSurfer/FastSurfer, ANTs, mrtrix3(dwiprep family), docker pipelines (synb0/hd-glio-auto), SPM12/nilearn (fMRI GLM), dcm2niix/dcm2bids |
 | KUL_VBG | FreeSurfer/FastSurfer (recon-all, SynthSeg/SynthStrip), ANTs (registration-heavy), mrtrix3 (labelconvert), FSL |
 | KUL_FWT | mrtrix3 (tckgen/tckedit/5ttgen — tractography core), scilpy/DIPY (bundle filtering, profiling, screenshots), ANTs (registration to template space), FreeSurfer (aparc+aseg input) |
 

@@ -127,11 +127,11 @@ likely give you a *different and possibly incompatible* version.
 
 | Repo | Remote | Branch | Commit | Notes |
 |---|---|---|---|---|
-| KUL_NIS | `treanus/KUL_NIS.git` | `KUL_NIS_v2` | `d5877fa7` | Not `main` — the v2 branch |
-| KUL_VBG | `KUL-Radneuron/KUL_VBG.git` | `KUL_VBG_v2` | `6d027159` | v2 branch |
-| KUL_FWT | `KUL-Radneuron/KUL_FWT.git` | `KUL_FWT_v2` | `e4187fce` | v2 branch |
+| KUL_NIS | `treanus/KUL_NIS.git` | `KUL_NIS_v2` | `cfc033e0` | Not `main` — the v2 branch |
+| KUL_VBG | `KUL-Radneuron/KUL_VBG.git` | `KUL_VBG_v2` | `921aac27` | v2 branch |
+| KUL_FWT | `KUL-Radneuron/KUL_FWT.git` | `KUL_FWT_v2` | `7c263e28` | v2 branch |
 | LoRE-SD | `SiebeLeysen/LoRE-SD.git` | `mrtrix_module` | tracks branch tip (was `4d259c7e` at last check, now past that — not commit-pinned like the rows below) | **Not `main`**. Despite the branch name, it's installed as a regular editable pip package (`setup.py` + pybind11/nlopt/cmake in its own `lore_sd` conda env), not an MRtrix3 external-module build — see `MIGRATION_GUIDE.md`'s `lore_sd` entry |
-| scilpy | `scilus/scilpy.git` | (detached, dev) | `b2bf4ac9` | 176 commits past tag `2.2.2` — pip installed editable |
+| scilpy | `Rad-dude/scilpy.git` | `kul-fixes` | `77246ca2` | **KUL fork.** Upstream `b2bf4ac9` (176 commits past tag `2.2.2`) plus three fixes — pip installed editable |
 | HD-BET | `MIC-DKFZ/HD-BET` | `master` | `678e44d5` | 4 commits past tag `v2.0.1` (docs only, harmless) |
 | karawun | `Rad-dude/karawun.git` | `kul-extended-palette` | `bfd3da71` | **KUL fork, required.** Forked from the real upstream `DevelopmentalImagingMCRI/karawun` (*not* `treanus/karawun`, a personal fork frozen since 2021 and long superseded). Extends the colour palette 31 → 64 entries, append-only: indices 0-30 stay byte-identical, so existing scenes are unaffected. Without it `lookup_cie()` clamps every index above 30, and all fMRI activation labels render in one colour, colliding with the tracts |
 | mrtrix3 | `Rad-dude/mrtrix3.git` | `fix/mrconvert-direct-io-arg-binding` | `1a6a62b5` | **KUL fork, required.** Upstream `dev` plus one fix: `dwifslpreproc` built the `mrconvert` call that crops the eddy field map as a plain string instead of an f-string, so `{}` placeholders were never interpolated and `mrconvert` got three positional args instead of two — a hard failure on every run reaching that path. Revert to `MRtrix3/mrtrix3` `dev` once merged. See §5 for the build |
@@ -143,7 +143,7 @@ git clone https://github.com/treanus/KUL_NIS.git && cd KUL_NIS && git checkout K
 git clone https://github.com/KUL-Radneuron/KUL_VBG.git && cd KUL_VBG && git checkout KUL_VBG_v2 && cd ..
 git clone https://github.com/KUL-Radneuron/KUL_FWT.git && cd KUL_FWT && git checkout KUL_FWT_v2 && cd ..
 git clone https://github.com/SiebeLeysen/LoRE-SD.git && cd LoRE-SD && git checkout mrtrix_module && cd ..
-git clone https://github.com/scilus/scilpy.git && cd scilpy && git checkout b2bf4ac95ab3dfbb622dfdb586988123ef88475e && cd ..
+git clone -b kul-fixes https://github.com/Rad-dude/scilpy.git && cd scilpy && git checkout 77246ca256e6b55927a8d9512f7e605ec0eb5bd5 && cd ..
 git clone https://github.com/MIC-DKFZ/HD-BET.git && cd HD-BET && git checkout 678e44d546a84de0f2a7fc245f176b82b7d912fd && cd ..
 git clone -b kul-extended-palette https://github.com/Rad-dude/karawun.git && cd karawun && git checkout bfd3da710eb610abd575d7ad0170f9fde787f1f2 && cd ..
 git clone -b fix/mrconvert-direct-io-arg-binding https://github.com/Rad-dude/mrtrix3.git && cd mrtrix3 && git checkout 1a6a62b550d8ecb6d9bc4b5a2c1692adabb05e1c && cd ..

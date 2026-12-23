@@ -164,7 +164,7 @@ FSL_VERSION="6.0.7.23"                    # Latest as of July 2026 (was 6.0.6.5)
                                            # SINGLE-THREADED (confirmed: FSL maintainers on
                                            # Neurostars say it "does not honour OMP_NUM_THREADS",
                                            # you must pass --nthr explicitly) -- this is why
-                                           # kul_dwifslpreproc now passes --nthr explicitly on the
+                                           # KUL_dwiprep.sh passes --nthr explicitly for the
                                            # CPU eddy path (see its own comments), independent of
                                            # this version pin.
 SCILPY_REPO="https://github.com/Rad-dude/scilpy.git"       # KUL fork of scilus/scilpy
@@ -2089,23 +2089,35 @@ packages installed piecemeal over time)"
 }
 
 section_env_dicom() {
-    if env_exists KUL_dicom; then
-        ok "conda env 'KUL_dicom' already exists"
-        return
-    fi
-    # pydicom is a hard requirement, not a nicety: SimpleITK/GDCM refuses to write
-    # a non-integer RescaleSlope/Intercept and silently inverse-rescales the pixel
-    # data instead, so -q/--label (the measurable series an ROI on PACS reads in
-    # true units) fail without it.
-    #
+    local py
+    py="$(env_prefix KUL_dicom)/bin/python"
     # KUL_NIS ships an equivalent share/envs/KUL_dicom.yml for creating this by
     # hand. Keep the two in step if either changes; the package set is small and
     # deliberately duplicated here so the installer stays self-contained and can
     # run before (or without) KUL_NIS being cloned.
-    log "Creating 'KUL_dicom' (SimpleITK/Pillow/numpy/pydicom — used by KUL_nii2dcm.py, \
-the NIfTI/PNG -> DICOM step behind KUL_clinical_fmridti.sh -R)"
-    run "$(mamba_bin) create -p '$(env_prefix KUL_dicom)' -c conda-forge 'python>=3.10' 'simpleitk>=2.2' \
-'pillow>=9.1' 'numpy>=1.24' 'pydicom>=2.3' -y"
+    if env_exists KUL_dicom; then
+        ok "conda env 'KUL_dicom' already exists"
+    else
+        # pydicom is a hard requirement, not a nicety: SimpleITK/GDCM refuses to write
+        # a non-integer RescaleSlope/Intercept and silently inverse-rescales the pixel
+        # data instead, so -q/--label (the measurable series an ROI on PACS reads in
+        # true units) fail without it.
+        log "Creating 'KUL_dicom' (SimpleITK/Pillow/numpy/pydicom — used by KUL_nii2dcm.py, \
+the NIfTI/PNG -> DICOM step behind KUL_clinical_fmridti.sh -R, and by KUL_dicom_preflight.sh)"
+        run "$(mamba_bin) create -p '$(env_prefix KUL_dicom)' -c conda-forge 'python>=3.10' 'simpleitk>=2.2' \
+'pillow>=9.1' 'numpy>=1.24' 'pydicom>=2.3' pip -y"
+    fi
+    # python-gdcm: KUL_dicom_preflight.sh decodes JPEG 2000 DICOM with it before
+    # dcm2niix. PyPI only (conda-forge has no python-gdcm). Checked separately, so
+    # an env made before this was added gets it too.
+    if [ -x "$py" ] && "$py" -c "import gdcm" >/dev/null 2>&1; then
+        ok "python-gdcm present in KUL_dicom"
+    else
+        if [ -x "$py" ] && ! "$py" -m pip --version >/dev/null 2>&1; then
+            run "$(mamba_bin) install -p '$(env_prefix KUL_dicom)' -c conda-forge pip -y"
+        fi
+        run "'$py' -m pip install --no-deps python-gdcm"
+    fi
     ok "KUL_dicom ready — found automatically via \$KUL_DICOM_ENV; override with KUL_clinical_fmridti.sh -m"
 }
 

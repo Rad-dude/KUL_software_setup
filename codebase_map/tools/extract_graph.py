@@ -245,7 +245,7 @@ def discover_nodes():
                 loc = text.count("\n") + 1
                 node = Node(node_id, project, str(rel), fn, ext, CODE_EXTS[ext], loc)
                 rel_lower = str(rel).lower()
-                if any(tag in rel_lower for tag in ("dev_work", "_bkup", "wip", "deprecated")):
+                if any(tag in rel_lower for tag in ("dev_work", "_bkup", "wip", "deprecated", "/legacy/")):
                     node.is_dev = True
                 nodes[node_id] = node
                 basename_index.setdefault(fn, []).append(node_id)

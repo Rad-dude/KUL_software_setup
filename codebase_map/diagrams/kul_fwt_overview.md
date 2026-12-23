@@ -65,8 +65,7 @@ flowchart TB
 
 `KUL_FWT_morphometrics.py`, `KUL_FWT_plot_fixel_bundle_metrics.py`,
 `KUL_FWT_TCKsm_cap.py` (unfinished scaffold), `KUL_Voxel_mask_segment.py` —
-manual/notebook tools, not part of the automated pipeline. `dev_work/` holds
-earlier iterations of `KUL_Voxel_mask_segment.py` plus scratch test images;
+manual/notebook tools, not part of the automated pipeline.
 `KUL_FWT_dev_work/` holds a design-audit markdown, not code.
 
 ## Two bugs worth knowing about (found during inventory, not by the extractor)

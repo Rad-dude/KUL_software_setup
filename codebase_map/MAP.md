@@ -75,10 +75,9 @@ they're the kind of thing that costs an afternoon to rediscover otherwise.
   `KUL_VBG_cook_template.sh`/`KUL_VBG_multiparc.sh` as if related, but never
   calls either — they're independent, separately-run utilities.
 - **Several "current" scripts have a stale twin still in the tree**:
-  `KUL_dcm2bids_new.sh` (older, despite the name) is still what
-  `KUL_multisubjects_dcm2bids.sh` actually calls, not the current
-  `KUL_dcm2bids.sh`. `share/nilearn/KUL_fmriproc_nilearn_new.sh` is a stale
-  515-line duplicate of the current 713-line top-level version. Three
+  `KUL_dcm2bids_new.sh` (older, despite the name) is what
+  `legacy/KUL_multisubjects_dcm2bids.sh` calls, not the current
+  `KUL_dcm2bids.sh`. Three
   lausanne-atlas LUT scripts (`remap_lausanne_to_msbp.py`,
   `generate_msbp_luts.py`, `make_readable_lut.py`) are byte-identical
   duplicates shipped in *both* KUL_VBG and KUL_NIS.
@@ -99,13 +98,11 @@ they're the kind of thing that costs an afternoon to rediscover otherwise.
   modeled as explicit "dynamic" edges in `data/graph.json`, not silently
   dropped.
 - **Not everything is wired into automation.** A handful of scripts are
-  orphans by design — manual/QC tools nothing calls: `KUL_dcm2bids.py`,
-  `KUL_BIDS_clean.py`, `KUL_eddy_squad.py`, `KUL_make_fMRI_labels.sh`,
-  several `KUL_FWT_*` standalone Python utilities. Others are dev/WIP/backup
-  and should not be mistaken for the current path: `KUL_lesion_fs_recall.sh`,
-  `KUL_radsyndisco.sh`, `KUL_VSC_prepare_dwiprep.sh`,
-  `KUL_dwiprep_group_fba_bkup.sh`, `KUL_karawun2brainlab.sh`. Full list with
-  reasons in each `diagrams/kul_*_overview.md`.
+  orphans by design — manual/QC tools nothing calls: `KUL_BIDS_clean.py`,
+  `KUL_eddy_squad.py`, `KUL_make_fMRI_labels.sh`, several `KUL_FWT_*`
+  standalone Python utilities. Scripts that are not the current path are in
+  `KUL_NIS/legacy/`; `KUL_radsyndisco.sh` is work in progress. Details in each
+  `diagrams/kul_*_overview.md`.
 
 ## How this was built (short version — see PLAN.md for the full rationale)
 
